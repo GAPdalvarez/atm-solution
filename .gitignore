@@ -1,0 +1,12 @@
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+
+src/ATM.Web/tailwindcss.exe
+src/ATM.Web/wwwroot/css/output.css
+
+.vs/
+*.user
+*.log

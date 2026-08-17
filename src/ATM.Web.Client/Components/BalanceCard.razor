@@ -1,0 +1,17 @@
+@using ATM.Shared.Accounts.GetBalance
+
+<div class="rounded-xl bg-slate-900 text-white p-6 shadow-md">
+    @if (Balance is null)
+    {
+        <p class="text-slate-300">Loading balance...</p>
+    }
+    else
+    {
+        <p class="text-sm text-slate-400">@Balance.Number &middot; @Balance.DisplayName</p>
+        <p class="text-4xl font-semibold mt-1">@Balance.Balance.ToString("C")</p>
+    }
+</div>
+
+@code {
+    [Parameter] public BalanceDto? Balance { get; set; }
+}

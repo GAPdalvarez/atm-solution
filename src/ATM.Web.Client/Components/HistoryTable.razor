@@ -1,0 +1,36 @@
+@using ATM.Shared.Transactions.GetHistory
+
+<div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+        <thead>
+            <tr class="text-left text-slate-500 border-b">
+                <th class="py-2 pr-4">Date</th>
+                <th class="py-2 pr-4">Type</th>
+                <th class="py-2 pr-4">Amount</th>
+                <th class="py-2 pr-4">Balance After</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Items is null || Items.Count == 0)
+            {
+                <tr><td colspan="4" class="py-4 text-slate-400">No transactions yet.</td></tr>
+            }
+            else
+            {
+                @foreach (var item in Items)
+                {
+                    <tr class="border-b last:border-0">
+                        <td class="py-2 pr-4">@item.TimestampUtc.ToLocalTime().ToString("g")</td>
+                        <td class="py-2 pr-4">@item.Type</td>
+                        <td class="py-2 pr-4">@item.Amount.ToString("C")</td>
+                        <td class="py-2 pr-4">@item.BalanceAfter.ToString("C")</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter] public IReadOnlyList<TransactionHistoryDto>? Items { get; set; }
+}

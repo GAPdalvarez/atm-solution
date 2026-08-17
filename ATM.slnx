@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ATM.Shared/ATM.Shared.csproj" />
+    <Project Path="src/ATM.Web.Client/ATM.Web.Client.csproj" />
+    <Project Path="src/ATM.Web/ATM.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ATM.Tests/ATM.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,50 @@
+@using ATM.Shared.Transactions.Withdraw
+@using ATM.Web.Client.Services
+@inject AtmApiClient Api
+
+<EditForm Model="this" OnValidSubmit="SubmitAsync" class="space-y-3">
+    <label class="block text-sm font-medium text-slate-700">
+        Amount
+        <input type="number" step="0.01" min="0.01" @bind="Amount"
+               class="mt-1 block w-full rounded-md border-slate-300 shadow-sm" />
+    </label>
+
+    <button type="submit" disabled="@IsSubmitting"
+            class="w-full rounded-md bg-amber-600 text-white py-2 font-medium hover:bg-amber-700 disabled:opacity-50">
+        Withdraw
+    </button>
+
+    @if (ErrorMessage is not null)
+    {
+        <p class="text-sm text-red-600">@ErrorMessage</p>
+    }
+</EditForm>
+
+@code {
+    [Parameter] public int AccountId { get; set; }
+    [Parameter] public EventCallback OnCompleted { get; set; }
+
+    private decimal Amount { get; set; }
+    private bool IsSubmitting { get; set; }
+    private string? ErrorMessage { get; set; }
+
+    private async Task SubmitAsync()
+    {
+        IsSubmitting = true;
+        ErrorMessage = null;
+
+        var result = await Api.WithdrawAsync(new WithdrawCommand(AccountId, Amount));
+
+        if (result.IsSuccess)
+        {
+            Amount = 0;
+            await OnCompleted.InvokeAsync();
+        }
+        else
+        {
+            ErrorMessage = result.Error;
+        }
+
+        IsSubmitting = false;
+    }
+}
