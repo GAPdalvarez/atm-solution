@@ -2,6 +2,8 @@
 
 A single-user ATM demo built as a .NET 10 Blazor Web App (WebAssembly client) using Vertical Slice Architecture with CQRS/MediatR, FluentValidation, and EF Core over SQLite.
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for design decisions and trade-offs.
+
 ## Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
@@ -46,7 +48,7 @@ On first run, the app automatically applies EF Core migrations and seeds two acc
 | Primary | 1001 | $500.00 |
 | Savings | 1002 | $5000.00 |
 
-Open the URL printed in the console (e.g. `https://localhost:5001`) to use the dashboard.
+Open the URL printed in the console (e.g. `https://localhost:7044`) to use the dashboard. First run over HTTPS may prompt to trust the local dev cert — run `dotnet dev-certs https --trust` if so.
 
 ### 5. Run tests
 
@@ -78,3 +80,4 @@ atm-solution/
 
 - **MediatR** is v14+, which is dual-licensed (Lucky Penny Software) — free for development/testing, requires a paid license for production use.
 - Account balances use an optimistic concurrency token (`Account.RowVersion`), so two concurrent writes to the same account will have one fail with a "modified by another request" error rather than silently losing an update.
+- To add a new EF Core migration: `dotnet ef migrations add <Name> --project src/ATM.Web/ATM.Web.csproj --startup-project src/ATM.Web/ATM.Web.csproj -o Infrastructure/Migrations`
